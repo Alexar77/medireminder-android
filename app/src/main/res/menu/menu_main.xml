@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_export_txt"
+        android:title="Export TXT"
+        android:icon="@android:drawable/ic_menu_save"
+        app:iconTint="@color/metallic_blue"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_export_html"
+        android:title="Export HTML"
+        android:icon="@android:drawable/ic_menu_share"
+        app:iconTint="@color/metallic_blue"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_seed"
+        android:title="Insert sample prescriptions"
+        android:icon="@android:drawable/ic_menu_add"
+        app:iconTint="@color/metallic_blue"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_delete_by_ids"
+        android:title="Delete by ID(s)"
+        android:icon="@drawable/ic_trash_red"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_provider_ui"
+        android:title="Provider Test UI"
+        android:icon="@android:drawable/ic_menu_manage"
+        app:iconTint="@color/metallic_blue"
+        app:showAsAction="never" />
+</menu>

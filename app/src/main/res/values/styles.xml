@@ -1,0 +1,88 @@
+<resources>
+    <style name="Theme.MediReminder" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:statusBarColor">?attr/colorPrimary</item>
+        <item name="colorPrimary">@color/metallic_blue</item>
+        <item name="colorOnPrimary">@color/md_onPrimary</item>
+        <item name="colorSecondary">@color/md_secondary</item>
+        <item name="colorSurface">@color/md_surface</item>
+        <item name="android:windowBackground">@color/md_background</item>
+        <item name="android:spinnerItemStyle">@style/AppSpinnerItem</item>
+        <item name="android:spinnerDropDownItemStyle">@style/AppSpinnerDropDownItem</item>
+    </style>
+
+    <style name="RoundedBlueButton" parent="Widget.Material3.Button">
+        <item name="android:textColor">@android:color/white</item>
+        <item name="backgroundTint">@color/metallic_blue</item>
+        <item name="cornerRadius">28dp</item>
+        <item name="android:paddingLeft">24dp</item>
+        <item name="android:paddingRight">24dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+    </style>
+
+    <style name="ChipText">
+        <item name="android:textColor">@color/chip_text</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:paddingLeft">10dp</item>
+        <item name="android:paddingRight">10dp</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">4dp</item>
+    </style>
+
+    <style name="CardElevated" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardUseCompatPadding">true</item>
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">4dp</item>
+    </style>
+
+    <!-- Overflow (3-dots) popup menu styling via toolbar popupTheme -->
+    <style name="ThemeOverlay.MediReminder.ToolbarPopup" parent="ThemeOverlay.Material3.Light">
+        <item name="popupMenuStyle">@style/MediReminder.PopupMenu</item>
+        <item name="android:popupMenuStyle">@style/MediReminder.PopupMenu</item>
+        <item name="textAppearanceSmallPopupMenu">@style/TextAppearance.MediReminder.PopupMenu</item>
+        <item name="textAppearanceLargePopupMenu">@style/TextAppearance.MediReminder.PopupMenu</item>
+        <item name="dropDownListViewStyle">@style/MediReminder.DropDownListView</item>
+        <item name="android:dropDownListViewStyle">@style/MediReminder.DropDownListView</item>
+    </style>
+
+    <style name="MediReminder.PopupMenu" parent="Widget.AppCompat.PopupMenu">
+        <item name="android:popupBackground">@drawable/bg_popup_menu</item>
+    </style>
+
+    <style name="TextAppearance.MediReminder.PopupMenu" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">@color/text_black</item>
+    </style>
+
+    <style name="MediReminder.DropDownListView" parent="Widget.AppCompat.ListView.DropDown">
+        <!-- Default tight list; let popup background provide the white -->
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="android:background">@android:color/transparent</item>
+    </style>
+
+    
+
+    <!-- Spinner text appearances -->
+    <style name="AppSpinnerItem" parent="@android:style/Widget.TextView.SpinnerItem">
+        <item name="android:textColor">@color/text_spinner_item</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="AppSpinnerDropDownItem" parent="@android:style/Widget.DropDownItem.Spinner">
+        <item name="android:textColor">@color/text_spinner_item</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:paddingLeft">16dp</item>
+        <item name="android:paddingRight">16dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+    </style>
+
+    <!-- MaterialDatePicker overlay: blue header, dark text on white calendar (basic roles only for compatibility) -->
+    <style name="ThemeOverlay.MediReminder.DatePicker" parent="ThemeOverlay.MaterialComponents.MaterialCalendar">
+        <item name="colorPrimary">@color/metallic_blue</item>
+        <item name="colorOnPrimary">@color/md_onPrimary</item>
+        <item name="colorSurface">@color/md_surface</item>
+        <item name="colorSurfaceVariant">@color/md_surface</item>
+        <item name="colorOnSurface">@color/text_black</item>
+    </style>
+</resources>
