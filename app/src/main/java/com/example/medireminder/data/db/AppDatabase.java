@@ -10,9 +10,6 @@ import com.example.medireminder.data.dao.PrescriptionDrugDao;
 import com.example.medireminder.data.dao.TimeTermDao;
 import com.example.medireminder.data.model.PrescriptionDrug;
 import com.example.medireminder.data.model.TimeTerm;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.Executors;
 
 @Database(entities = {PrescriptionDrug.class, TimeTerm.class}, version = 1, exportSchema = false)
 public abstract class AppDatabase extends RoomDatabase {
@@ -28,7 +25,7 @@ public abstract class AppDatabase extends RoomDatabase {
                             .allowMainThreadQueries()
                             .addCallback(new Callback() {
                                 @Override public void onCreate(@NonNull SupportSQLiteDatabase db) {
-                                    Executors.newSingleThreadExecutor().execute(() -> seedTimeTerms(getInstance(context)));
+                                    seedTimeTerms(db);
                                 }
                             })
                             .build();
@@ -37,12 +34,11 @@ public abstract class AppDatabase extends RoomDatabase {
         }
         return INSTANCE;
     }
-    private static void seedTimeTerms(AppDatabase db) {
-        List<TimeTerm> list = new ArrayList<>();
+    /** Runs while the database is being created, so the time terms are there before the first screen reads them. */
+    private static void seedTimeTerms(SupportSQLiteDatabase db) {
         String[] labels = {"before-breakfast","at-breakfast","after-breakfast","before-lunch","at-lunch","after-lunch","before-dinner","at-dinner","after-dinner"};
         for (int i = 0; i < labels.length; i++) {
-            TimeTerm t = new TimeTerm(); t.id = i+1; t.label = labels[i]; t.sortOrder = i+1; list.add(t);
+            db.execSQL("INSERT INTO TimeTerm (id, label, sortOrder) VALUES (?, ?, ?)", new Object[]{i + 1, labels[i], i + 1});
         }
-        db.timeTermDao().insertAll(list);
     }
 }

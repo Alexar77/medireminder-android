@@ -1,5 +1,6 @@
 package com.example.medireminder.ui;
 
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -50,7 +51,11 @@ public class PrescriptionDetailActivity extends AppCompatActivity {
             String q = Uri.encode(drug.doctorLocation);
             Uri gmmIntentUri = Uri.parse("geo:0,0?q=" + q);
             Intent mapIntent = new Intent(Intent.ACTION_VIEW, gmmIntentUri);
-            startActivity(mapIntent);
+            try {
+                startActivity(mapIntent);
+            } catch (ActivityNotFoundException e) {
+                Toast.makeText(this, "No maps app installed", Toast.LENGTH_SHORT).show();
+            }
         });
     }
 

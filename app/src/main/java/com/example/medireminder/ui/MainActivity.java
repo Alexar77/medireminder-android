@@ -132,6 +132,8 @@ public class MainActivity extends AppCompatActivity implements PrescriptionAdapt
     @Override
     protected void onResume() {
         super.onResume();
+        // The day may have changed since the hourly worker last ran
+        db.prescriptionDrugDao().refreshDailyFlags(ExportUtils.todayIso());
         refreshNow();
     }
 

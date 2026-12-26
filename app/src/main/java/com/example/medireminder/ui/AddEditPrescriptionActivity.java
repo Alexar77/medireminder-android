@@ -19,6 +19,8 @@ import java.util.Calendar;
 import androidx.work.WorkManager;
 import androidx.work.OneTimeWorkRequest;
 import java.util.List;
+import java.util.Locale;
+import java.util.TimeZone;
 import com.google.android.material.datepicker.MaterialDatePicker;
 //
 
@@ -67,7 +69,8 @@ public class AddEditPrescriptionActivity extends AppCompatActivity {
         if (ExportUtils.isValidIsoDate(cur)) {
             String[] parts = cur.split("-");
             try {
-                Calendar c = Calendar.getInstance();
+                // MaterialDatePicker works with UTC midnights, not local time
+                Calendar c = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
                 c.set(Calendar.YEAR, Integer.parseInt(parts[0]));
                 c.set(Calendar.MONTH, Integer.parseInt(parts[1]) - 1);
                 c.set(Calendar.DAY_OF_MONTH, Integer.parseInt(parts[2]));
@@ -81,9 +84,9 @@ public class AddEditPrescriptionActivity extends AppCompatActivity {
 
         MaterialDatePicker<Long> picker = builder.build();
         picker.addOnPositiveButtonClickListener(selection -> {
-            Calendar c = Calendar.getInstance();
+            Calendar c = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
             c.setTimeInMillis(selection);
-            String iso = String.format("%04d-%02d-%02d", c.get(Calendar.YEAR), c.get(Calendar.MONTH)+1, c.get(Calendar.DAY_OF_MONTH));
+            String iso = String.format(Locale.US, "%04d-%02d-%02d", c.get(Calendar.YEAR), c.get(Calendar.MONTH)+1, c.get(Calendar.DAY_OF_MONTH));
             target.setText(iso);
         });
         picker.show(getSupportFragmentManager(), "date");

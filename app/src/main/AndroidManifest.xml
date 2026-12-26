@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Only apps signed with the same key may use the provider: it holds health data -->
+    <permission
+        android:name="com.example.medireminder.permission.ACCESS_PRESCRIPTIONS"
+        android:protectionLevel="signature"/>
+
     <application
         android:name=".App"
         android:allowBackup="true"
@@ -18,6 +23,7 @@
         <provider
             android:name=".provider.PrescriptionProvider"
             android:authorities="com.example.medireminder.provider"
-            android:exported="true"/>
+            android:exported="true"
+            android:permission="com.example.medireminder.permission.ACCESS_PRESCRIPTIONS"/>
     </application>
 </manifest>

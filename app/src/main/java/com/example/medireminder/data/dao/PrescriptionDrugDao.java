@@ -14,6 +14,11 @@ import java.util.List;
 public interface PrescriptionDrugDao {
     @Insert long insert(PrescriptionDrug drug);
     @Update int update(PrescriptionDrug drug);
+    /** Recomputes the two flags that depend on the date, in one statement so no other change is overwritten. */
+    @Query("UPDATE PrescriptionDrug SET " +
+           "isActive = COALESCE(startDate <= :today AND endDate >= :today, 0), " +
+           "hasReceivedToday = COALESCE(lastDateReceived = :today, 0)")
+    int refreshDailyFlags(String today);
     @Delete int delete(PrescriptionDrug drug);
     @Query("DELETE FROM PrescriptionDrug WHERE uid = :id") int deleteById(int id);
     @Query("DELETE FROM PrescriptionDrug WHERE uid IN (:ids)") int deleteByIds(java.util.List<Integer> ids);
